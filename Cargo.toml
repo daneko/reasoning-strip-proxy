@@ -1,0 +1,27 @@
+[package]
+name = "reasoning-strip-proxy"
+version = "0.1.0"
+edition = "2021"
+description = "Tiny OpenAI-compatible passthrough proxy that strips reasoning_content / reasoning fields from responses (streaming + non-streaming)."
+license = "MIT"
+repository = "https://github.com/daneko/reasoning-strip-proxy"
+authors = ["daneko"]
+keywords = ["openai", "proxy", "reasoning", "llm", "sse"]
+categories = ["command-line-utilities", "web-programming"]
+readme = "README.md"
+
+[dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net"] }
+axum = "0.7"
+# Upstream (e.g. LM Studio / Ollama) is plain HTTP, so no TLS backend is needed.
+# default-features=false drops the OpenSSL/native-tls dependency -> trivial Windows builds.
+reqwest = { version = "0.12", default-features = false, features = ["stream"] }
+serde_json = "1"
+bytes = "1"
+futures-util = "0.3"
+async-stream = "0.3"
+
+[profile.release]
+strip = true
+lto = true
+opt-level = "z"
